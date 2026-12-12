@@ -1,0 +1,10 @@
+﻿Variable,Description,Type,Unit / categories,Possible values / range (observed),Pandas dtype observed,Missing (%),Documentation vs observed discrepancy,Usefulness,Remarks
+species,Penguin species,Categorical nominal,Categories,"Adelie, Chinstrap, Gentoo",str,0.0,The documentation writes 'Adélie' (with an accent); the file contains 'Adelie'.,Useful,Main grouping variable
+island,Island of the Palmer Archipelago where the penguin was observed,Categorical nominal,Categories,"Biscoe, Dream, Torgersen",str,0.0,No discrepancy.,To monitor,"Linked to species (Gentoo only on Biscoe, Chinstrap only on Dream): island and species effects are confounded"
+bill_length_mm,Bill (culmen) length,Numerical continuous,mm,32.1 to 59.6,float64,0.58,Missing values (2) not mentioned in the documentation.,Useful,Measurement of the main question
+bill_depth_mm,Bill (culmen) depth,Numerical continuous,mm,13.1 to 21.5,float64,0.58,Missing values (2) not mentioned in the documentation.,Useful,Measurement of the main question
+flipper_length_mm,Flipper length,Numerical discrete (integer),mm,172 to 231,float64,0.58,Documented as integer; pandas reads it as float64 because of the 2 missing values.,Useful,Measurement of the main question; converted back to integer after cleaning
+body_mass_g,Body mass,Numerical discrete (integer),g,2700 to 6300,float64,0.58,Documented as integer; pandas reads it as float64 because of the 2 missing values.,Useful,Measurement of the main question; converted back to integer after cleaning
+sex,Recorded sex of the penguin,Categorical nominal,Categories,"female, male",str,3.2,11 missing values (3.2%) not mentioned in the documentation.,To monitor,Used only for male/female comparisons; sex determined in the field
+year,Study year,Numerical discrete (date),year,2007 to 2009,int64,0.0,No discrepancy.,To discard (main analysis),"Only 3 years, no temporal question; kept for context"
+body_mass_kg,Body mass converted to kilograms (derived variable),Numerical continuous,kg,2.7 to 6.3,float64,0.0,Variable created (absent from the original file).,Useful,Derived from body_mass_g
